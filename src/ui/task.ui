@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>793</width>
+    <height>505</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">*{
+	font: 500 14pt &quot;Rajdhani&quot;;
+	background-color: #010E16;
+	color: white;
+}
+
+QCalendarWidget QToolButton {
+  	font-size: 14px;
+  	icon-size: 30px, 30px;
+  }
+  
+/* header row */
+QCalendarWidget QWidget { 
+	alternate-background-color: #011625; }
+   
+/* normal days */
+QCalendarWidget QAbstractItemView:enabled  {
+  	background-color: black;
+  	selection-background-color: rgb(64, 64, 64); 
+  	selection-color: #fff;
+  }
+
+QCalendarWidget QAbstractItemView:disabled { 
+	color: rgb(64, 64, 64); 
+}
+
+QListWidget{
+	padding:2px;
+	border: none;
+	background-color: #011625;
+}
+
+QLabel{
+	background: transparent;
+	border-radius: none;
+	font: 500 32pt;
+	color: rgb(255, 255, 255);
+}
+
+QLineEdit{
+	font: 500 14pt &quot;Rajdhani&quot;;
+	border: none;
+	background-color: #011625;
+	border-radius: 20px;
+	color: #FFF;
+	padding-left: 10px;
+	padding-right: 10px;
+
+}
+
+#searchField{
+	border: none;
+	background-color: #011625;
+	border-radius: 20px;
+}
+
+QPushButton{
+		border:none;
+	background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:0, stop:0 rgba(0, 127, 255, 255), stop:1 rgba(0, 245, 255, 255));
+}
+
+QPushButton:hover{
+	background-color:rgb(0, 208, 194);
+}
+
+QHeaderView::section {
+	color: #FFFFFF; /* Set the font color to white */
+	background-color: rgb(34,36,44);
+	font: 500 14pt &quot;Rajdhani&quot;;
+	padding:10px;
+}
+
+QTableView QTableCornerButton::section {
+	background-color: rgb(34,36,44);
+}
+
+QScrollBar:vertical {
+    border: none;
+    background:  rgb(34,36,44);
+    width: 14px;
+    margin: 15px 0 15px 0;
+    border-radius: 0px;
+}
+
+/*  HANDLE BAR VERTICAL */
+QScrollBar::handle:vertical {	
+    background-color: rgb(0, 116, 129);
+    min-height: 30px;
+    border-radius: 7px;
+}
+
+/* BTN TOP - SCROLLBAR */
+QScrollBar::sub-line:vertical {
+    border: none;
+    background-color: rgb(0, 208, 194);
+    height: 15px;
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+    subcontrol-position: top;
+    subcontrol-origin: margin;
+}
+QScrollBar::sub-line:vertical:hover {	
+    background-color: rgb(0, 116, 129);
+}
+
+/* BTN BOTTOM - SCROLLBAR */
+QScrollBar::add-line:vertical {
+    border: none;
+    background-color: rgb(0, 208, 194);
+    height: 15px;
+    border-bottom-left-radius: 7px;
+    border-bottom-right-radius: 7px;
+    subcontrol-position: bottom;
+    subcontrol-origin: margin;
+}
+QScrollBar::add-line:vertical:hover {	
+    background-color:rgb(0, 116, 129);
+}
+
+
+/* RESET ARROW */
+QScrollBar::up-arrow:vertical, QScrollBar::down-arrow:vertical {
+    background: none;
+}
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: none;
+}
+
+QScrollBar:horizontal {
+    border: none;
+    background:  rgb(34,36,44);
+    height: 14px;
+    margin: 0 15px 0 15px;
+    border-radius: 0px;
+}
+
+/*  HANDLE BAR HORIZONTAL */
+QScrollBar::handle:horizontal {	
+    background-color: rgb(0, 116, 129);
+    min-width: 30px;
+    border-radius: 7px;
+}
+
+/* BTN LEFT - SCROLLBAR */
+QScrollBar::sub-line:horizontal {
+    border: none;
+    background-color: rgb(0, 208, 194);
+    width: 15px;
+    border-top-left-radius: 7px;
+    border-bottom-left-radius: 7px;
+    subcontrol-position: left;
+    subcontrol-origin: margin;
+}
+QScrollBar::sub-line:horizontal:hover {	
+    background-color: rgb(0, 116, 129);
+}
+
+/* BTN RIGHT - SCROLLBAR */
+QScrollBar::add-line:horizontal {
+    border: none;
+    background-color: rgb(0, 208, 194);
+    width: 15px;
+    border-top-right-radius: 7px;
+    border-bottom-right-radius: 7px;
+    subcontrol-position: right;
+    subcontrol-origin: margin;
+}
+QScrollBar::add-line:horizontal:hover {	
+    background-color:rgb(0, 116, 129);
+}
+
+
+/* RESET ARROW */
+QScrollBar::left-arrow:horizontal, QScrollBar::right-arrow:horizontal {
+    background: none;
+}
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+    background: none;
+}
+</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0" colspan="4" alignment="Qt::AlignHCenter|Qt::AlignTop">
+    <widget class="QLabel" name="heading">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">border: 2px solid;
+border-bottom-color: rgb(0, 255, 255);
+padding-bottom:10px;</string>
+     </property>
+     <property name="text">
+      <string>TASK PLANNER</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="1">
+    <widget class="QLineEdit" name="taskLineEdit">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>40</height>
+      </size>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="placeholderText">
+      <string>Task Name</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="3">
+    <widget class="QPushButton" name="delete_2">
+     <property name="minimumSize">
+      <size>
+       <width>40</width>
+       <height>40</height>
+      </size>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton{
+	background-color: rgb(255, 0, 0);
+	font: italic 16pt &quot;Future Z&quot;;
+	color: rgb(255, 255, 255);
+	border-radius: 20px;
+}
+
+QPushButton::hover{
+	background-color: rgb(177, 0, 0);
+}</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>img/delete.png</normaloff>img/delete.png</iconset>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="1" colspan="3">
+    <widget class="QListWidget" name="tasksListWidget">
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="1" colspan="3">
+    <widget class="QPushButton" name="saveButton">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>28</height>
+      </size>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>Save</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="2">
+    <widget class="QPushButton" name="addButton">
+     <property name="minimumSize">
+      <size>
+       <width>40</width>
+       <height>40</height>
+      </size>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton{
+	border-radius: 20px;
+}</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>img/add.png</normaloff>img/add.png</iconset>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="0">
+    <widget class="QCalendarWidget" name="calendarWidget">
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>taskLineEdit</tabstop>
+  <tabstop>addButton</tabstop>
+  <tabstop>delete_2</tabstop>
+  <tabstop>saveButton</tabstop>
+  <tabstop>calendarWidget</tabstop>
+  <tabstop>tasksListWidget</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>
