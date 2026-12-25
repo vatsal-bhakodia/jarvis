@@ -1,5 +1,6 @@
 """WhatsApp messages and calls through WhatsApp Web."""
 
+import os
 import re
 import sys
 import time
@@ -19,9 +20,11 @@ def find_contact(text: str, rows: Iterable[Tuple[str, str]]) -> Optional[Tuple[s
 
 
 def phone_number(raw: str) -> str:
-    """Add the Indian country code to bare 10 digit numbers."""
+    """Add the default country code (91 unless configured) to bare 10 digit numbers."""
+    country_code = os.getenv("DEFAULT_COUNTRY_CODE", "")
+    country_code = re.sub(r"\D", "", country_code) or "91"
     digits = re.sub(r"\D", "", raw)
-    return digits if len(digits) > 10 else "91" + digits
+    return digits if len(digits) > 10 else country_code + digits
 
 
 class WhatsAppSkill(Skill):
