@@ -15,7 +15,7 @@ from src.skills.documents import parse_page_range
 from src.skills.information import DistanceSkill
 from src.skills.system import VolumeSkill
 from src.skills.web import SearchSkill, TranslateSkill
-from src.skills.whatsapp import find_contact
+from src.skills.whatsapp import find_contact, phone_number
 
 NOW = dt.datetime(2026, 12, 24, 10, 0)  # a Thursday
 
@@ -259,3 +259,12 @@ def test_speech_stays_local_by_default(jarvis):
     assert type(jarvis.voice_recognition.transcriber).__name__ == "WhisperTranscriber"
     jarvis.settings.set("speech_engine", "google")
     assert type(jarvis.voice_recognition.transcriber).__name__ == "GoogleTranscriber"
+
+def test_phone_number_uses_setting(monkeypatch):
+    monkeypatch.setenv("DEFAULT_COUNTRY_CODE", "+44")
+    assert phone_number("9876543210") == "449876543210"
+
+
+def test_phone_number_defaults_to_91(monkeypatch):
+    monkeypatch.delenv("DEFAULT_COUNTRY_CODE", raising=False)
+    assert phone_number("9876543210") == "919876543210"
